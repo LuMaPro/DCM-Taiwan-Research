@@ -21,8 +21,10 @@ disp(array2table(DCM.a, 'RowNames', strcat('to_', {info.name}), ...
                         'VariableNames', strcat('from_', {info.name})));
 
 %% 2.3 Estimate (spectral DCM) - takes a few minutes
+% estimate_dcm = copy of spm_dcm_fmri_csd with the hemodynamic/BOLD
+% constants taken from config.m (identical to SPM with the default values).
 tic;
-DCM = spm_dcm_fmri_csd(DCM);
+DCM = estimate_dcm(DCM, cfg);
 fprintf('\nDone in %.1f min. Saved in:\n%s\n', toc / 60, DCM.name);
 
 %% 2.4 Fit per pair of regions: data (blue dotted) vs model (red)
