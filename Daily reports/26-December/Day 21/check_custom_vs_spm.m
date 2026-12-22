@@ -4,7 +4,7 @@
 
 %% Setup
 if ~exist('config', 'file')                 % running from this Day folder
-    addpath(fullfile(pwd, '..', '..'));     % -> repository root
+    addpath(fullfile(pwd, '..', '..', '..'));   % -> repository root
 end
 cfg = config();
 addpath(cfg.spm);

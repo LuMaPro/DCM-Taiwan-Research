@@ -1,5 +1,10 @@
 function cfg = config()
 % CONFIG  Paths and parameters of the DCM pipeline (edit here only).
+% Keep MATLAB in the repository root (this folder) when running the scripts.
+
+% --- Code folders: makes src/ and pilot/ visible to MATLAB ------------------
+repo = fileparts(mfilename('fullpath'));
+addpath(repo, genpath(fullfile(repo, 'src')), fullfile(repo, 'pilot'));
 
 % --- Paths -------------------------------------------------------------
 cfg.spm  = 'C:\toolbox\spm12';                                   % SPM12 install

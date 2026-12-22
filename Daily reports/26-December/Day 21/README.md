@@ -20,9 +20,9 @@ Pilot run: mouse **m01**, session 5, run 1, with 5 regions of the cerebello-thal
 
 | File |  |
 |---|---|
-| [config.m](../../config.m) | Paths and parameters of the pipeline (TR, TE, regions, hemodynamic/BOLD constants) |
-| [extract_timeseries.m](../../extract_timeseries.m) | Opens one run, applies the ROI masks and returns one time series per region (first eigenvariate, as SPM's VOI tool) |
-| [pilot_step1.m](../../pilot_step1.m) | Runs the extraction for the pilot run, plots the time series and their correlation, and saves them |
+| [config.m](../../../config.m) | Paths and parameters of the pipeline (TR, TE, regions, hemodynamic/BOLD constants) |
+| [extract_timeseries.m](../../../src/data/extract_timeseries.m) | Opens one run, applies the ROI masks and returns one time series per region (first eigenvariate, as SPM's VOI tool) |
+| [pilot_step1.m](../../../pilot/pilot_step1.m) | Runs the extraction for the pilot run, plots the time series and their correlation, and saves them |
 
 **Results** (225 volumes × 5 regions):
 
@@ -48,12 +48,12 @@ Pilot run: mouse **m01**, session 5, run 1, with 5 regions of the cerebello-thal
 
 | File |  |
 |---|---|
-| [specify_dcm.m](../../specify_dcm.m) | Builds the DCM from the time series: fully connected **A** matrix, no task inputs, spectral (CSD) options |
-| [estimate_dcm.m](../../estimate_dcm.m) | Copy of SPM's `spm_dcm_fmri_csd` that takes the hemodynamic/BOLD constants from `config.m`[^1] |
-| [fx_fmri_custom.m](../../fx_fmri_custom.m) | Copy of SPM's `spm_fx_fmri` (neurons → blood flow, volume and oxygenation) with configurable hemodynamic constants |
-| [gx_fmri_custom.m](../../gx_fmri_custom.m) | Copy of SPM's `spm_gx_fmri` (blood → BOLD signal) with configurable TE and field-dependent constants |
-| [plot_csd_fit.m](../../plot_csd_fit.m) | Plots measured vs predicted cross spectra, one panel per pair of regions |
-| [pilot_step2.m](../../pilot_step2.m) | Runs specification, estimation and the fit plots for the pilot run |
+| [specify_dcm.m](../../../src/model/specify_dcm.m) | Builds the DCM from the time series: fully connected **A** matrix, no task inputs, spectral (CSD) options |
+| [estimate_dcm.m](../../../src/model/estimate_dcm.m) | Copy of SPM's `spm_dcm_fmri_csd` that takes the hemodynamic/BOLD constants from `config.m`[^1] |
+| [fx_fmri_custom.m](../../../src/model/fx_fmri_custom.m) | Copy of SPM's `spm_fx_fmri` (neurons → blood flow, volume and oxygenation) with configurable hemodynamic constants |
+| [gx_fmri_custom.m](../../../src/model/gx_fmri_custom.m) | Copy of SPM's `spm_gx_fmri` (blood → BOLD signal) with configurable TE and field-dependent constants |
+| [plot_csd_fit.m](../../../src/plots/plot_csd_fit.m) | Plots measured vs predicted cross spectra, one panel per pair of regions |
+| [pilot_step2.m](../../../pilot/pilot_step2.m) | Runs specification, estimation and the fit plots for the pilot run |
 | [check_custom_vs_spm.m](check_custom_vs_spm.m) | Validation: `estimate_dcm` and `spm_dcm_fmri_csd` give **identical** results with the SPM default values |
 
 **Results:**
@@ -75,8 +75,8 @@ Pilot run: mouse **m01**, session 5, run 1, with 5 regions of the cerebello-thal
 
 | File |  |
 |---|---|
-| [pilot_step3.m](../../pilot_step3.m) | Shows the fit diagnostics, the effective connectivity matrix **A** (Hz) and the posterior probability of each connection (**Pp**) |
-| [plot_dcm_graph.m](../../plot_dcm_graph.m) | Draws the connections with Pp > 0.95 as a graph (red = excitatory, blue = inhibitory, thickness = strength) |
+| [pilot_step3.m](../../../pilot/pilot_step3.m) | Shows the fit diagnostics, the effective connectivity matrix **A** (Hz) and the posterior probability of each connection (**Pp**) |
+| [plot_dcm_graph.m](../../../src/plots/plot_dcm_graph.m) | Draws the connections with Pp > 0.95 as a graph (red = excitatory, blue = inhibitory, thickness = strength) |
 
 **Results** (SPM human default parameters):
 
