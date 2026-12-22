@@ -44,7 +44,7 @@ Parameters of the acquisition and preprocessing, answered by Bruce (黃宣凱 HU
 
 | Parameter | Value |
 |---|---|
-| Scanner field strength | 7.4T |
+| Scanner field strength | 9.4T (first reported as 7.4T, corrected by the professor on Dec 22) |
 | TR | 2 s |
 | TE | unknown |
 | Anesthesia | isoflurane + dexmedetomidine (dose adjusted to each mouse's weight) |
