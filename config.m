@@ -28,7 +28,7 @@ nu0_human = 40.3;    nu0_mouse = 28.265 * B0;   % frequency offset at vessel sur
 TE_human  = 0.04;    TE_mouse  = 0.015;         % echo time (s)   PLACEHOLDER, to be confirmed
 
 % 2) Signal from inside the vessels (change together)
-eps_human = 1;       eps_mouse = 0.026;         % intra/extravascular signal ratio   [Heinzle 2016: human, 7T, TE 25 ms]
+eps_human = 1;       eps_mouse = 0.09;          % intra/extravascular signal ratio   [Heinzle 2016, calculated for TE 15 ms: redo if TE changes]
 r0_human  = 25;      r0_mouse  = 340;           % intravascular relaxation slope (Hz)   [Heinzle 2016: human, 7T]
 
 % 3) Speed of the hemodynamic response (change together)
@@ -39,8 +39,8 @@ decay_human   = 0.64;    decay_mouse   = decay_human * k;       % signal decay (
 autoreg_human = 0.32;    autoreg_mouse = autoreg_human * k^2;   % autoregulation (1/s^2)
 
 % >>> VALUES USED: change by hand (_human or _mouse) <<<
-cfg.bold.nu0     = nu0_human;
-cfg.bold.TE      = TE_human;
+cfg.bold.nu0     = nu0_mouse;
+cfg.bold.TE      = TE_mouse;
 
 cfg.bold.epsilon = eps_human;
 cfg.bold.r0      = r0_human;
@@ -53,6 +53,22 @@ cfg.hemo.autoreg = autoreg_human;
 cfg.hemo.E0      = 0.40;   % resting oxygen extraction fraction
 cfg.hemo.alpha   = 0.32;   % Grubb's exponent (vessel stiffness)
 cfg.bold.V0      = 4;      % resting venous volume (%)
+
+% Name of this test: lists the values that differ from human, so each test has
+% its own result file. All human: '' ; otherwise e.g. '_nu0-209_TE-0.015'
+used = {'nu0',     cfg.bold.nu0,     nu0_human
+        'TE',      cfg.bold.TE,      TE_human
+        'eps',     cfg.bold.epsilon, eps_human
+        'r0',      cfg.bold.r0,      r0_human
+        'transit', cfg.hemo.transit, transit_human
+        'decay',   cfg.hemo.decay,   decay_human
+        'autoreg', cfg.hemo.autoreg, autoreg_human};
+cfg.test = '';
+for i = 1:size(used, 1)
+    if used{i, 2} ~= used{i, 3}
+        cfg.test = sprintf('%s_%s-%.3g', cfg.test, used{i, 1:2});
+    end
+end
 
 % --- Regions of the pilot model ------------------------------------------
 % names = file prefixes of the masks (<name>_seed.nii.gz)
