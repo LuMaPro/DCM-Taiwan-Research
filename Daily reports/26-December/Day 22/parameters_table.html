@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DCM parameters: human defaults and mouse values from the literature</title>
+<style>
+  :root { --ink:#1d2730; --muted:#5b6873; --line:#d5dbe0; --band:#eaf0f3; --accent:#0f5c73; --warn:#8a4b08; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 28px; background: #fff; color: var(--ink);
+         font: 14px/1.5 "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+  .wrap { overflow-x: auto; }
+  table { width: 100%; min-width: 1120px; max-width: 1500px; margin: 0 auto; border-collapse: collapse; }
+  th, td { padding: 12px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+  thead th { background: var(--accent); color: #fff; font-weight: 600; vertical-align: bottom; border-bottom: 0; }
+  thead small { display: block; font-weight: 400; opacity: .85; }
+  .group th { background: var(--band); color: var(--accent); font-weight: 600; padding: 8px 14px; }
+  .group span { color: var(--muted); font-weight: 400; }
+  .sym { font: italic 22px/1.2 Cambria, "Times New Roman", serif; white-space: nowrap; }
+  .sym sub { font-size: 14px; }
+  .up { font-style: normal; }
+  .name { font-weight: 600; }
+  .val { font-size: 16px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .new { font-weight: 700; color: var(--accent); }
+  .keep { color: var(--muted); }
+  .sep th { background: #ececec; color: var(--ink); border-top: 3px solid var(--muted); }
+  .note { display: block; margin-top: 3px; font-size: 12px; font-weight: 400; color: var(--muted); white-space: normal; }
+  .yes { font-weight: 700; color: #1f6b3a; } .part { font-weight: 700; color: var(--warn); } .no { font-weight: 700; color: #9b2c2c; }
+  .warn { color: var(--warn); font-weight: 600; }
+  td p { margin: 0 0 7px; }
+  td p:last-child { margin-bottom: 0; }
+  .eq { font-family: Cambria, "Times New Roman", serif; font-size: 16px; }
+  .ref { font-size: 12.5px; color: var(--muted); }
+  a { color: var(--accent); }
+  @media print {
+    @page { size: A4 landscape; margin: 8mm; }
+    body { padding: 0; font-size: 9px; line-height: 1.4; }
+    table { min-width: 0; }
+    th, td { padding: 4px 7px; }
+    td p { margin-bottom: 3px; }
+    .group { break-after: avoid; }
+    .sym { font-size: 15px; } .sym sub { font-size: 10px; }
+    .val, .eq { font-size: 11px; } .note, .ref { font-size: 8.5px; }
+    tr { break-inside: avoid; }
+    * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<table>
+  <colgroup>
+    <col style="width:5%"><col style="width:23%"><col style="width:9%"><col style="width:11%"><col style="width:13%"><col style="width:39%">
+  </colgroup>
+  <thead>
+    <tr>
+      <th scope="col">Symbol</th>
+      <th scope="col">Parameter</th>
+      <th scope="col">SPM12 default<small>human</small></th>
+      <th scope="col">Candidate value<small>for our data</small></th>
+      <th scope="col">Explicit in the paper?</th>
+      <th scope="col">Exact passage and where to find it</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr class="group"><th colspan="6" scope="rowgroup">Scanner <span>(magnetic field and acquisition)</span></th></tr>
+    <tr>
+      <td class="sym up">TE</td>
+      <td><span class="name">Echo time</span><span class="note">Time between the excitation pulse and the moment the signal is read.</span></td>
+      <td class="val">0.040 s</td>
+      <td class="val new">0.014 s</td>
+      <td><span class="yes">Our own scans</span><span class="note">Provided by the lab, not taken from a paper</span></td>
+      <td><p>For comparison, TE in published mouse studies:</p><q data-src="B" data-page="2">repetition time/echo time, <mark>1000/15 ms</mark></q><p class="ref"><a href="https://doi.org/10.1038/s41598-024-51613-7">Benozzo et al. 2024</a>, page 2 (7 T). Search: <code>1000/15</code></p><q data-src="Y" data-page="10">TR/TE = <mark>1000/11.5 ms</mark></q><p class="ref"><a href="https://doi.org/10.1038/s41598-021-92582-5">You et al. 2021</a>, page 10 (15.2 T). Search: <code>1000/11.5</code></p></td>
+    </tr>
+    <tr>
+      <td class="sym">ν<sub>0</sub></td>
+      <td><span class="name">Frequency offset at the vessel surface</span><span class="note">Shift in resonance frequency at the surface of a vessel filled with fully deoxygenated blood.</span></td>
+      <td class="val">40.3 Hz<span class="note">for 1.5 T</span></td>
+      <td class="val new">265.7 Hz<span class="note">28.265 × 9.4</span></td>
+      <td><span class="part">Formula only</span><span class="note">The number for 9.4 T is our calculation</span></td>
+      <td><q data-src="H" data-page="13">depends linearly on the main magnetic field strength B0: <mark>ϑ0 ≅ 28.265 · B0</mark>.</q><p class="ref"><a href="https://doi.org/10.1016/j.neuroimage.2015.10.025">Heinzle et al. 2016</a>, Appendix A, page 568 (PDF page 13). Search: <code>28.265</code></p><p>Same convention as SPM: 40.3 / 1.5 T = 26.9 per tesla. SPM labels it Hz, but the constant includes 2π.</p></td>
+    </tr>
+  </tbody>
+
+  <tbody>
+    <tr class="group"><th colspan="6" scope="rowgroup">Hemodynamic response <span>(from neural activity to blood; the five mouse values are one set and should be changed together)</span></th></tr>
+    <tr>
+      <td class="sym">τ</td>
+      <td><span class="name">Transit time</span><span class="note">Average time blood takes to pass through the venous compartment.</span></td>
+      <td class="val">2.00 s</td>
+      <td class="val new">2.75 s</td>
+      <td><span class="yes">Yes</span><span class="note">Mouse</span></td>
+      <td rowspan="5"><q data-src="B" data-page="3">Averaging these values across subjects, we obtained a mouse-based prior vector θ*h=<mark>[κ=0.37, γ=0.20, τ=2.75, α=0.50, ρ=0.51]</mark></q><p class="ref"><a href="https://doi.org/10.1038/s41598-024-51613-7">Benozzo et al. 2024</a>, “Sparse-DCM”, page 3. Search: <code>mouse-based prior</code></p><p><strong>Meaning of the symbols:</strong></p><q data-src="B" data-page="3">refer to Friston et al.6 for their biophysical interpretation.</q><p class="ref"><a href="https://doi.org/10.1038/s41598-024-51613-7">Benozzo et al. 2024</a>, page 3 (reference 6 is Friston et al. 2003). Search: <code>biophysical interpretation</code></p><q data-src="F" data-page="8">κ: Rate of signal decay. γ: Rate of flow-dependent elimination. τ: Hemodynamic transit time. α: Grubb’s exponent. ρ: Resting oxygen extraction fraction.</q><p class="ref"><a href="https://doi.org/10.1016/S1053-8119(03)00202-7">Friston et al. 2003</a>, Table 1, page 1280 (PDF page 8). Search: <code>Priors on biophysical parameters</code></p><p><strong>Why the authors did not use the human values:</strong></p><q data-src="B" data-page="3">Since we worked with mouse data, we did not utilize the parameters θh as proposed in Friston et al.6, which were designed for human data.</q><p class="ref"><a href="https://doi.org/10.1038/s41598-024-51613-7">Benozzo et al. 2024</a>, page 3. Search: <code>designed for human data</code></p></td>
+    </tr>
+    <tr>
+      <td class="sym">κ</td>
+      <td><span class="name">Signal decay rate</span><span class="note">How fast the signal that dilates the vessels fades after neural activity stops.</span></td>
+      <td class="val">0.64 s<sup>−1</sup></td>
+      <td class="val new">0.37 s<sup>−1</sup></td>
+      <td><span class="yes">Yes</span><span class="note">Mouse</span></td>
+    </tr>
+    <tr>
+      <td class="sym">γ</td>
+      <td><span class="name">Autoregulation rate</span><span class="note">How strongly blood flow is pulled back to its resting level.</span></td>
+      <td class="val">0.32 s<sup>−2</sup></td>
+      <td class="val new">0.20 s<sup>−2</sup></td>
+      <td><span class="yes">Yes</span><span class="note">Mouse</span></td>
+    </tr>
+    <tr>
+      <td class="sym">α</td>
+      <td><span class="name">Grubb’s exponent</span><span class="note">How much the blood volume grows when the blood flow increases (vessel stiffness).</span></td>
+      <td class="val">0.32</td>
+      <td class="val new">0.50</td>
+      <td><span class="yes">Yes</span><span class="note">Mouse</span></td>
+    </tr>
+    <tr>
+      <td class="sym">E<sub>0</sub></td>
+      <td><span class="name">Resting oxygen extraction fraction</span><span class="note">Fraction of the oxygen in the blood that the tissue takes up at rest. Written as ρ in the papers.</span></td>
+      <td class="val">0.40</td>
+      <td class="val new">0.51</td>
+      <td><span class="yes">Yes</span><span class="note">Mouse</span></td>
+    </tr>
+    <tr>
+      <td colspan="6"><p><strong>Limits of this set:</strong> 20 mice at 7 T under 0.75 % halothane, not our anesthesia; the passage gives no units. The response is slower than in SPM (peak at 6.6 s against 4.5 s, our calculation). A sensory-stimulation study under dexmedetomidine + isoflurane points to a faster response instead (<a href="https://doi.org/10.1038/s41598-021-92582-5">You et al. 2021</a>, page 10). The literature does not agree, which supports keeping the SPM values as the main analysis.</p></td>
+    </tr>
+  </tbody>
+
+  <tbody>
+    <tr class="group sep"><th colspan="6" scope="rowgroup">No explicit value for our data: SPM default kept <span>(we did not find a mouse value, or a value for 9.4 T)</span></th></tr>
+    <tr>
+      <td class="sym">ε</td>
+      <td><span class="name">Intravascular to extravascular signal ratio</span><span class="note">How much signal comes from the blood itself, compared with the tissue around the vessels.</span></td>
+      <td class="val">1</td>
+      <td class="val keep">1<span class="note">Kept</span></td>
+      <td><span class="no">No</span><span class="note">Only up to 7 T, human</span></td>
+      <td><q data-src="H" data-page="14">The corresponding values of ε are 1.28 (1.5 T), 0.47 (3 T) and <mark>0.026 (7 T)</mark>.</q><p class="ref"><a href="https://doi.org/10.1016/j.neuroimage.2015.10.025">Heinzle et al. 2016</a>, Appendix A, page 569 (PDF page 14); the 7 T value assumes TE = 25 ms. Search: <code>0.026</code></p></td>
+    </tr>
+    <tr>
+      <td class="sym">r<sub>0</sub></td>
+      <td><span class="name">Intravascular relaxation slope</span><span class="note">How much faster the signal of blood decays as the blood loses oxygen.</span></td>
+      <td class="val">25 s<sup>−1</sup></td>
+      <td class="val keep">25 s<sup>−1</sup><span class="note">Kept</span></td>
+      <td><span class="no">No</span><span class="note">Only up to 7 T, human</span></td>
+      <td><q data-src="H" data-page="13">Based on these two estimates we suggest using a value of <mark>r0 ≅ 340s−1 (7 T)</mark>.</q><p class="ref"><a href="https://doi.org/10.1016/j.neuroimage.2015.10.025">Heinzle et al. 2016</a>, Appendix A, page 568 (PDF page 13). Search: <code>Based on these two estimates</code></p></td>
+    </tr>
+    <tr>
+      <td class="sym">V<sub>0</sub></td>
+      <td><span class="name">Resting venous blood volume</span><span class="note">Percentage of the tissue volume occupied by venous blood at rest.</span></td>
+      <td class="val">4 %</td>
+      <td class="val keep">4 %<span class="note">Kept</span></td>
+      <td><span class="no">No</span><span class="note">Only for all vessels, not veins</span></td>
+      <td><p>The mouse value we found, 3.32 ml/100 g, includes arteries and capillaries, so it cannot replace V<sub>0</sub>.</p><p class="ref"><a href="https://doi.org/10.1126/sciadv.adm7605">Le et al. 2024</a></p></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</body>
+</html>

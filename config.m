@@ -25,14 +25,14 @@ B0     = 9.4;      % scanner field (T)
 
 % 1) Field and echo time (change together)
 nu0_human = 40.3;    nu0_mouse = 28.265 * B0;   % frequency offset at vessel surface (Hz)   [formula: Heinzle 2016, p. 568]
-TE_human  = 0.04;    TE_mouse  = 0.014;         % echo time (s)   PLACEHOLDER, to be confirmed
+TE_human  = 0.04;    TE_mouse  = 0.014;         % echo time (s)   [our scans, provided by Bruce]
 
 % 2) Signal from inside the vessels: NO explicit value for 9.4T, keep _human
 eps_human = 1;       eps_mouse = 0.09;          % intra/extravascular signal ratio   [our calculation from 7T ranges, TE 15 ms]
 r0_human  = 25;      r0_mouse  = 340;           % intravascular relaxation slope (Hz)   [Heinzle 2016, p. 568: human, 7T]
 
 % 3) Hemodynamic response (change all five together)
-%    explicit mouse values, fitted for a mouse DCM  [Benozzo 2024, p. 3: 7T, halothane]
+%    explicit mouse values, fitted for a mouse DCM  [Benozzo 2024, p. 3: 7T, halothane; symbols: Friston 2003, Table 1]
 transit_human = 2.00;    transit_mouse = 2.75;  % transit time (s)
 decay_human   = 0.64;    decay_mouse   = 0.37;  % signal decay (1/s)
 autoreg_human = 0.32;    autoreg_mouse = 0.20;  % autoregulation (1/s^2)

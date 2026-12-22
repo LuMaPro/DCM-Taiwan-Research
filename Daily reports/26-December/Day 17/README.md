@@ -46,7 +46,7 @@ Parameters of the acquisition and preprocessing, answered by Bruce (黃宣凱 HU
 |---|---|
 | Scanner field strength | 9.4T (first reported as 7.4T, corrected by the professor on Dec 22) |
 | TR | 2 s |
-| TE | unknown |
+| TE | 14 ms (provided on Dec 22) |
 | Anesthesia | isoflurane + dexmedetomidine (dose adjusted to each mouse's weight) |
 | Preprocessing pipeline | RABIES |
 | Template | DSURQE |
