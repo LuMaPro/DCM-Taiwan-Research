@@ -24,7 +24,7 @@ E0  = M.hemo.E0;      % resting oxygen extraction       SPM: 0.4
 
 % estimated region-specific ratios of intra- to extra-vascular signal
 %--------------------------------------------------------------------------
-ep  = exp(P.epsilon);
+ep  = M.bold.epsilon*exp(P.epsilon);   % SPM: 1*exp(P.epsilon)   <-- CHANGED
 
 %-Coefficients in BOLD signal model
 %==========================================================================

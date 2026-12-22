@@ -39,7 +39,7 @@ DCM.U.dt   = cfg.TR;
 % --- Sizes and timing -------------------------------------------------------
 DCM.n      = R;               % number of regions
 DCM.v      = T;               % number of volumes
-DCM.TE     = cfg.TE;          % NB: ignored by SPM12 spectral DCM (fixed 0.04 s)
+DCM.TE     = cfg.bold.TE;     % only a record: the TE used is DCM.M.bold.TE (estimate_dcm)
 DCM.delays = repmat(cfg.TR / 2, 1, R);
 
 % --- Options: spectral DCM (cross spectral densities) --------------------
