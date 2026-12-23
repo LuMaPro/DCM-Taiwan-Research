@@ -36,12 +36,14 @@ DCM_spm      = DCM0;
 DCM_spm.name = fullfile(outdir, 'DCM_example_spm.mat');
 DCM_spm      = spm_dcm_fmri_csd(DCM_spm);
 fprintf('\nOriginal SPM: F = %.6f\n', DCM_spm.F);
+save_window(fullfile(outdir, 'window_spm.png'));     % SPM's own estimation window
 
 %% 4. Estimate with our functions
 DCM_our      = DCM0;
 DCM_our.name = fullfile(outdir, 'DCM_example_ours.mat');
 DCM_our      = estimate_dcm(DCM_our, cfg);
 fprintf('\nOur functions: F = %.6f\n', DCM_our.F);
+save_window(fullfile(outdir, 'window_ours.png'));
 
 %% 5. Compare every output
 out = {'F',   'Free energy'
@@ -91,3 +93,49 @@ DCM_ctl.name = fullfile(outdir, 'DCM_example_control.mat');
 DCM_ctl      = estimate_dcm(DCM_ctl, cfg2);
 fprintf('\nControl (TE = 0.014 s): F = %.6f, difference from SPM = %.4f\n', ...
         DCM_ctl.F, DCM_ctl.F - DCM_spm.F);
+
+%% 8. Figures: the same plots for both results, saved in pairs (_spm / _ours)
+pair = {DCM_spm, 'spm'; DCM_our, 'ours'};
+for i = 1:2
+    plot_csd_fit(pair{i, 1});
+    exportgraphics(gcf, fullfile(outdir, ['spectra_' pair{i, 2} '.png']), 'Resolution', 110);
+    plot_dcm_graph(pair{i, 1});
+    exportgraphics(gcf, fullfile(outdir, ['graph_' pair{i, 2} '.png']), 'Resolution', 110);
+end
+
+% Connections and their probability: original | ours | difference
+fig = figure('Color', 'w', 'Position', [60 60 1150 720]);
+try, theme(fig, 'light'); end
+fields = {'Ep', 'Connections A'; 'Pp', 'Probability Pp'};
+half   = linspace(0, 1, 128)';
+blue   = [0.16 0.47 0.84];  grey = [0.94 0.94 0.93];  red = [0.89 0.29 0.28];
+cmap   = [blue + half .* (grey - blue); grey + half .* (red - grey)];
+for r = 1:2
+    a = full(DCM_spm.(fields{r, 1}).A);  b = full(DCM_our.(fields{r, 1}).A);
+    M = {a, b, b - a};
+    T = {'original SPM', 'our functions', 'difference (ours - SPM)'};
+    for c = 1:3
+        ax = subplot(2, 3, (r - 1) * 3 + c);
+        imagesc(M{c}, max(abs(a(:))) * [-1 1]);  axis square;  colormap(ax, cmap);
+        fmt = '%.4f';  if c == 3, fmt = '%g'; end
+        for i = 1:4
+            for j = 1:4
+                text(j, i, sprintf(fmt, M{c}(i, j)), 'HorizontalAlignment', 'center', 'Color', 'k');
+            end
+        end
+        set(ax, 'XTick', 1:4, 'XTickLabel', names, 'YTick', 1:4, 'YTickLabel', names, 'TickLength', [0 0]);
+        xlabel('from');  ylabel('to');
+        title({fields{r, 2}, T{c}});
+    end
+end
+exportgraphics(fig, fullfile(outdir, 'matrices.png'), 'Resolution', 130);
+
+
+function save_window(file)
+% Saves the window that SPM draws during the estimation (last iteration).
+w = spm_figure('FindWin', 'SI');
+if isempty(w), return, end
+try, theme(w, 'light'); end
+for ax = findall(w, 'Type', 'axes')', ax.Title.FontSize = 9; end     % avoids overlapping titles
+exportgraphics(w, file, 'Resolution', 110);
+end
