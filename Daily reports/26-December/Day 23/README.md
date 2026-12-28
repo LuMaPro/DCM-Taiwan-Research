@@ -19,7 +19,7 @@
 
 | File |  |
 |---|---|
-| [pilot_mean.m](../../../pilot/pilot_mean.m) | Lists the runs, calls the estimation, and saves the matrix of each run and the mean matrix of each mouse |
+| [pilot_mean.m](https://github.com/LuMaPro/DCM-Taiwan-Research/blob/8aec512/pilot/pilot_mean.m) | Lists the runs, calls the estimation, and saves the matrix of each run and the mean matrix of each mouse |
 | [run_parallel.m](../../../src/model/run_parallel.m) | Estimates several runs at the same time (3 MATLABs in parallel) |
 
 All 56 runs converged. In the matrices, row = to, column = from, and the diagonal is the self-inhibition. The similarity between two matrices is their correlation (r), without the diagonal.

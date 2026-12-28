@@ -1,7 +1,8 @@
 function run_parallel(runs, nworkers)
 % RUN_PARALLEL  Estimate many runs using several MATLABs at the same time.
 %
-%   run_parallel(runs, 3)      % runs: list made by pilot_mean
+%   run_parallel(runs, 3)      % runs: struct array with .sub, .ses, .run (as in
+%                              % extract_timeseries), .mouse, .name and .file (result)
 %
 % Opens nworkers MATLABs in the background, without windows. All of them
 % read the same list of runs; each takes the next free run until the list

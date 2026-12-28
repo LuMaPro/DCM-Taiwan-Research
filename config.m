@@ -2,9 +2,9 @@ function cfg = config()
 % CONFIG  Paths and parameters of the DCM pipeline (edit here only).
 % Keep MATLAB in the repository root (this folder) when running the scripts.
 
-% --- Code folders: makes src/ and pilot/ visible to MATLAB ------------------
+% --- Code folders: makes src/ visible to MATLAB -----------------------------
 repo = fileparts(mfilename('fullpath'));
-addpath(repo, genpath(fullfile(repo, 'src')), fullfile(repo, 'pilot'));
+addpath(repo, genpath(fullfile(repo, 'src')));
 
 % --- Paths -------------------------------------------------------------
 cfg.spm  = 'C:\toolbox\spm12';                                   % SPM12 install
@@ -72,7 +72,15 @@ for i = 1:size(used, 1)
     end
 end
 
-% --- Regions of the pilot model ------------------------------------------
+% --- Regions of the model ------------------------------------------------
 % names = file prefixes of the masks (<name>_seed.nii.gz)
-cfg.roi_names = {'MO', 'SS', 'TH', 'P', 'CB'};
+sets.pilot = {'MO', 'SS', 'TH', 'P', 'CB'};
+sets.DMN   = {'mPFC', 'ACA', 'OFC', 'RSP', 'PTLp'};      % default mode network
+sets.Other = {'NTS', 'HY', 'Amyg', 'INS', 'ACA'};
+
+% >>> SET USED: change by hand (pilot, DMN or Other) <<<
+roi_set = 'DMN';
+
+cfg.roi_names = sets.(roi_set);
+cfg.outdir    = fullfile(cfg.out, roi_set);  % each set has its own results folder
 end

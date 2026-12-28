@@ -1,7 +1,8 @@
-function [Y, info] = extract_timeseries(cfg, sub, ses, run)
-% EXTRACT_TIMESERIES  One time series per ROI for one fMRI run.
+function [Y, info] = extract_timeseries(cfg, sub, ses, run, tsfile)
+% EXTRACT_TIMESERIES  Step 1: one time series per ROI for one fMRI run.
 %
-%   [Y, info] = extract_timeseries(cfg, 'm01', '5', 1)
+%   [Y, info] = extract_timeseries(cfg, 'm01', '5', 1)           % only calculates
+%   [Y, info] = extract_timeseries(cfg, 'm01', '5', 1, tsfile)   % also shows and saves
 %
 %   Y    : T x R matrix (T volumes, R regions), one column per ROI
 %   info : region names, number of voxels, variance explained, centre (mm)
@@ -45,6 +46,38 @@ for r = 1:R
     info(r).xyz = mean(xyz(1:3, :), 2)'; % ROI centre in mm
 end
 info(1).file = f.name;
+
+if nargin < 5, return, end
+
+% --- 4. Show ---------------------------------------------------------------
+fprintf('\nFile: %s\n', info(1).file);
+fprintf('Y: %d volumes x %d regions\n\n', size(Y));
+disp(struct2table(rmfield(info, 'file')));
+plot_timeseries(Y, cfg);
+
+% --- 5. Save ---------------------------------------------------------------
+if ~exist(fileparts(tsfile), 'dir'), mkdir(fileparts(tsfile)); end
+save(tsfile, 'Y', 'info', 'cfg');
+fprintf('Saved in %s\n', tsfile);
+end
+
+
+function plot_timeseries(Y, cfg)
+% Time series of the regions and the correlation between them.
+R = size(Y, 2);
+figure('Name', 'Step 1: time series', 'Color', 'w', 'Position', [100 100 1100 450]);
+
+subplot(1, 2, 1);
+t = (0:size(Y, 1) - 1) * cfg.TR;
+plot(t, Y + 3 * (0:R - 1));              % one line per region, stacked
+yticks(3 * (0:R - 1)); yticklabels(cfg.roi_names);
+xlabel('time (s)'); title('ROI time series'); axis tight;
+
+subplot(1, 2, 2);
+imagesc(corrcoef(Y), [-1 1]); colorbar; axis square;
+xticks(1:R); xticklabels(cfg.roi_names);
+yticks(1:R); yticklabels(cfg.roi_names);
+title('Correlation (functional connectivity)');
 end
 
 

@@ -22,7 +22,7 @@ The **TE** of the scans was also provided by the lab: **14 ms**.
 | File |  |
 |---|---|
 | [config.m](../../../config.m) | Now holds the human (SPM) and mouse value of each parameter, and which one is in use |
-| [pilot_compare.m](../../../pilot/pilot_compare.m) | Compares the free energy (F) of all parameter tests made on the same run |
+| [pilot_compare.m](https://github.com/LuMaPro/DCM-Taiwan-Research/blob/8aec512/pilot/pilot_compare.m) | Compares the free energy (F) of all parameter tests made on the same run |
 
 The code was also separated into pilot scripts, functions, tests and daily reports.
 
