@@ -3,12 +3,32 @@
 
 | # | Activity |
 |---|---|
-| 1 | Sanity check on our data |
-| 2 | Comparison between the 2 baseline runs of mouse 2 |
+| 1 | `pipeline.m` |
+| 2 | Sanity check on our data |
+| 3 | Comparison between the 2 baseline runs of mouse 2 |
 
 ---
 
-### 1. SPM12 toolbox vs ```pipeline.m```
+### 1. `pipeline.m`
+
+The separate pilot scripts (steps 1, 2 and 3) were replaced by a single file, [pipeline.m](../../../pipeline.m), which analyses one run from the images to the effective connectivity.
+
+#### How to run
+
+1. Open MATLAB in the root folder of the repository.
+2. In [config.m](../../../config.m), choose the set of ROIs (`roi_set`: `DMN`, `Other` or `pilot`) and the model parameters.
+3. At the top of `pipeline.m`, choose the mouse, session and run. Example: `sub = 'm02';  ses = '6';  run = 1;`
+4. Click **Run**. The 3 steps run in sequence, in about 1 to 3 minutes.
+
+#### Steps
+
+| Function | Description |
+|---|---|
+| [extract_timeseries.m](../../../src/steps/extract_timeseries.m) | Extracts one time series per ROI |
+| [model_estimation.m](../../../src/steps/model_estimation.m) | Specifies and estimates the spectral DCM |
+| [model_output.m](../../../src/steps/model_output.m) | Shows the quality of the fit, the connections (A, in Hz), their probabilities (Pp) and the graph |
+
+### 2. SPM12 toolbox vs ```pipeline.m```
 
 #### Settings
 
@@ -31,7 +51,7 @@ obs.: high-pass filter = Inf (no filter), masking threshold = −Inf and serial 
 | Largest connection (Hz) | 0.679484 | 0.679484 | 0.541289 | 0.541289 |
 | Effective parameters | 139.959733 | 139.959733 | 107.508798 | 107.508798 |
 
-### 2. Run 1 vs run 2 (mouse 2, session 6)
+### 3. Run 1 vs run 2 (mouse 2, session 6)
 
 The 2 runs belong to the same session (T1, baseline), so they were expected to be very similar. They are only **partly similar**: the correlation between the runs is 0.43 for the effective connectivity and 0.78 for the functional connectivity.
 
