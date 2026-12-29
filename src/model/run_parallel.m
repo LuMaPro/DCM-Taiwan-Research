@@ -1,9 +1,9 @@
 function run_parallel(nworkers, imgdir, only)
 % RUN_PARALLEL  Run pipeline.m for all runs, using several MATLABs at the same time.
 %
-%   config();                                                      % once, to find this file
-%   run_parallel(3, 'Daily reports/26-December/Day 29/img')        % all mice, all runs
-%   run_parallel(3, 'Daily reports/26-December/Day 29/img', 'm01') % only one mouse
+%   config();                                                           % once, to find this file
+%   run_parallel(3, 'Daily reports/26-December/Day 29/DMN2/img')        % all mice, all runs
+%   run_parallel(3, 'Daily reports/26-December/Day 29/DMN2/img', 'm01') % only one mouse
 %
 %   nworkers : how many MATLABs work at once (3 is the limit for 8 GB of memory)
 %   imgdir   : where the matrices are saved, inside the repository:
