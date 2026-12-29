@@ -1,0 +1,29 @@
+# Runs tests/ on GitHub at every push. Result: "Actions" tab of the repository.
+name: Tests
+
+on: [push]
+
+permissions:
+  contents: read
+
+jobs:
+  human-example:
+    name: Pipeline vs SPM12 toolbox (human example)
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - name: Get the repository
+        uses: actions/checkout@v7
+
+      - name: Get SPM12 (r7771, in the folder used by config.m)
+        run: git clone --quiet --depth 1 --branch r7771 https://github.com/spm/spm12.git C:\toolbox\spm12
+
+      - name: Install MATLAB
+        uses: matlab-actions/setup-matlab@v3
+        with:
+          release: R2026b
+
+      - name: Run the tests
+        uses: matlab-actions/run-command@v3
+        with:
+          command: results = runtests('tests'); disp(table(results)); assertSuccess(results);

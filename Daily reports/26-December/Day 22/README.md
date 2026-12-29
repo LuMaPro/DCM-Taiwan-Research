@@ -49,7 +49,7 @@ See the full table in [parameters_table.html](parameters_table.html).
 
 | File |  |
 |---|---|
-| [sanity_check_spm.m](../../../tests/sanity_check_spm.m) | Runs both estimations, compares all outputs and saves the figures below |
+| [sanity_check_spm.m](https://github.com/LuMaPro/DCM-Taiwan-Research/blob/6731e1e/tests/sanity_check_spm.m) | Runs both estimations, compares all outputs and saves the figures below |
 
 #### Main results
 
