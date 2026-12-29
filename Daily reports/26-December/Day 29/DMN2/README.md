@@ -1,6 +1,6 @@
 ### 1. Comparison between runs
 
-Run 1 vs run 2 of the same session and the same mouse, with 4 DMN ROIs (mPFC, ACA, OFC, RSP), without PTLp. **r** = correlation between the 2 matrices, without the diagonal.
+Run 1 vs run 2 of the same session and the same mouse, with the ROIs mPFC, ACA, OFC, RSP. **r** = correlation between the 2 matrices, without the diagonal.
 
 #### 1.1 Baseline (T1)
 
