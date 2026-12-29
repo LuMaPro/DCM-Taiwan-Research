@@ -4,6 +4,7 @@
 
 %% Run to be analysed
 sub = 'm01';  ses = '5';  run = 1;
+if exist('job', 'var'), sub = job.sub; ses = job.ses; run = job.run; end   % only when called by run_parallel
 
 %% Setup
 cfg = config();

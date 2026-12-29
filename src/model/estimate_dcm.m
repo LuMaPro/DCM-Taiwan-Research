@@ -8,7 +8,8 @@ function DCM = estimate_dcm(P, cfg)
 %   - the model uses fx_fmri_custom / gx_fmri_custom instead of
 %     spm_fx_fmri / spm_gx_fmri;
 %   - the hemodynamic and BOLD constants come from cfg.hemo / cfg.bold
-%     (config.m) and are stored in DCM.M.hemo / DCM.M.bold.
+%     (config.m) and are stored in DCM.M.hemo / DCM.M.bold;
+%   - the SPM window is not opened when run_parallel is used.
 % With the SPM default values in config.m, the result must be identical
 % to spm_dcm_fmri_csd.
 %
@@ -47,7 +48,7 @@ try, DCM.options.centre;     catch, DCM.options.centre     = 0;     end
 try, DCM.options.analysis;   catch, DCM.options.analysis   = 'CSD'; end
 try, DCM.options.order;      catch, DCM.options.order      = 8;     end
 try, DCM.options.nograph;    catch, DCM.options.nograph    = spm('CmdLine');  end
-
+DCM.M.nograph = DCM.options.nograph;          % no SPM window if true  <-- CHANGED
 
 % parameter initialisation
 %--------------------------------------------------------------------------
