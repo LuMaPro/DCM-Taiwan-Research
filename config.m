@@ -75,7 +75,7 @@ end
 % --- Regions of the model ------------------------------------------------
 % names = file prefixes of the masks (<name>_seed.nii.gz)
 sets.pilot = {'MO', 'SS', 'TH', 'P', 'CB'};
-sets.DMN   = {'mPFC', 'ACA', 'OFC', 'RSP', 'PTLp'};      % default mode network
+sets.DMN   = {'mPFC', 'ACA', 'OFC', 'RSP'};      % default mode network
 sets.Other = {'NTS', 'HY', 'Amyg', 'INS', 'ACA'};
 
 % >>> SET USED: change by hand (pilot, DMN or Other) <<<
