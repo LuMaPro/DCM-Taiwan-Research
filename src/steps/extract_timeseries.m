@@ -7,8 +7,8 @@ function [Y, info] = extract_timeseries(cfg, sub, ses, run, tsfile)
 %   Y    : T x R matrix (T volumes, R regions), one column per ROI
 %   info : region names, number of voxels, variance explained, centre (mm)
 %
-% Like SPM's VOI tool, each region is summarised by the FIRST EIGENVARIATE
-% of its voxels (the dominant common pattern), not by the plain mean.
+% Each region is summarised by the first eigenvariate or by the mean of its
+% voxels (cfg.eigenvariate, in config.m).
 
 % --- 1. Find and unzip the run (SPM cannot read .nii.gz) ----------------
 pat = sprintf('*sub-%s_ses-%s_task-rest_run-%02d_bold', sub, ses, run);
@@ -38,7 +38,12 @@ for r = 1:R
     y = y(:, std(y) > 0);                % drop empty voxels (outside brain)
     y = y - mean(y);                     % remove the constant (mean)
 
-    [Y(:, r), info(r).var_expl] = first_eigenvariate(y);
+    if cfg.eigenvariate
+        [Y(:, r), info(r).var_expl] = first_eigenvariate(y);
+    else
+        Y(:, r) = mean(y, 2);
+        info(r).var_expl = NaN;
+    end
     info(r).nvox = size(y, 2);
 
     [i, j, k]   = ind2sub(M.dim, find(mask));

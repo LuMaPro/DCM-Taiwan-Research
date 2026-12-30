@@ -83,4 +83,9 @@ roi_set = 'DMN';
 
 cfg.roi_names = sets.(roi_set);
 cfg.outdir    = fullfile(cfg.out, roi_set);  % each set has its own results folder
+
+% --- Time series of each region -------------------------------------------
+% true = first eigenvariate of the voxels (as SPM); false = simple mean of the voxels
+cfg.eigenvariate = true;
+if ~cfg.eigenvariate, cfg.outdir = [cfg.outdir '_mean']; end   % separate results folder
 end
