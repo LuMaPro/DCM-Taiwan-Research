@@ -20,6 +20,14 @@ This is done for the 4 mice and the 7 timepoints, for the effective and the func
 | **DMN1** | 5 ROIs: mPFC, ACA, OFC, RSP, PTLp | [DMN1/README.md](DMN1/README.md) |
 | **DMN2** | 4 ROIs: mPFC, ACA, OFC, RSP | [DMN2/README.md](DMN2/README.md) |
 
+The 4 ROIs of DMN2 come from Benozzo et al. (2024) [1], which also applied DCM to resting-state fMRI of mice:
+
+> "DMNmid contains: anterior cingulate (dorsal and ventral), prelimbic, infralimbic, orbital and retrosplenial"
+>
+> (section *Cortical network partitions*)
+
+1. Benozzo et al. (2024). *Macroscale coupling between structural and effective connectivity in the mouse brain.* Scientific Reports 14, 3142. [doi](https://doi.org/10.1038/s41598-024-51613-7)
+
 ### 2. `run_parallel.m`
 
 [run_parallel.m](../../../src/model/run_parallel.m) now runs [pipeline.m](../../../pipeline.m) for **all the runs** (4 mice, 7 sessions, 2 runs = 56), using several MATLABs at the same time.
