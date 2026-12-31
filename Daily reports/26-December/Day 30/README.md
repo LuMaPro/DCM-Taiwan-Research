@@ -14,9 +14,10 @@ The comparison of [Day 29](../Day%2029/README.md) was repeated with **simple mea
 
 <table>
 <tr><th>Time series</th><th>ROIs</th><th>Functional</th><th>Effective</th><th>Variance explained by the model (median)</th><th>Matrices</th></tr>
-<tr><td rowspan="2">Eigenvariate</td><td>mPFC, ACA, OFC, RSP, PTLp</td><td>0.56</td><td>0.22</td><td>80 %</td><td><a href="../Day%2029/DMN1/README.md">Day 29 DMN1</a></td></tr>
-<tr><td>mPFC, ACA, OFC, RSP</td><td>0.61</td><td>0.27</td><td>86 %</td><td><a href="../Day%2029/DMN2/README.md"> Day 29 DMN2</a></td></tr>
-<tr><td>Simple mean</td><td>mPFC, ACA, OFC, RSP</td><td>0.79</td><td>0.43</td><td>90 %</td><td><a href="DMN_mean/README.md">DMN_mean</a></td></tr>
+<tr><td rowspan="2">Eigenvariate</td><td>mPFC, ACA, OFC, RSP, PTLp</td><td>0.56</td><td>0.22</td><td>80 %</td><td><a href="../Day%2029/DMN1/README.md">DMN1</a></td></tr>
+<tr><td>mPFC, ACA, OFC, RSP</td><td>0.61</td><td>0.27</td><td>86 %</td><td><a href="../Day%2029/DMN2/README.md">DMN2</a></td></tr>
+<tr><td rowspan="2">Simple mean</td><td>mPFC, ACA, OFC, RSP, PTLp</td><td>0.88</td><td>0.29</td><td>89 %</td><td><a href="DMN1_mean/README.md">DMN1_mean</a></td></tr>
+<tr><td>mPFC, ACA, OFC, RSP</td><td>0.79</td><td>0.43</td><td>90 %</td><td><a href="DMN2_mean/README.md">DMN2_mean</a></td></tr>
 </table>
 
 ### 2. `config.m`
